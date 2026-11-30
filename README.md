@@ -225,7 +225,7 @@ Questions (question bank, printable paper, question stats), Leaderboard, Explain
   set, assignment or card of the day (`activity/{uid}_{day}`, `checkinBonus/{uid}_{week}`). Students see
   "You have N points, ranking R of T" and the top 10 (class + name from the class list). Totals live in `leaderboards/{board}_all`, `{board}_week_{2026-W46}`,
   `{board}_month_{2026-11}`, where board is a form (`F4`), a class (`C_<classId>`) or `SCHOOL` (teacher-readable, written only by Cloud Functions;
-  every point goes to all three). Teachers: *Leaderboard* on the dashboard shows the full list for any class, form or the whole school; *Recount from results* rebuilds the current totals from saved practice results.
+  every point goes to all three). Teachers: *Leaderboard* on the dashboard shows the full list for any class, form or the whole school, with each student's *% correct* (correct answers ÷ questions answered in practice and assignments that period); *Recount from results* rebuilds the current totals from saved practice results.
 - *My results*: every past attempt, with a review page for each. Below My progress, *My reports and requests* lists every
   problem report and further-explanation request the student sent, with its status (waiting / fixed / checked / further explained),
   the teacher's note and a link to the result. At the top, *My progress* (`myProgress` Cloud Function):

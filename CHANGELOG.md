@@ -3,6 +3,21 @@
 Newest first. Each entry says whether the maintainer only needs to **push** (site files) or also run
 **`deploy.command`** (Cloud Functions, security rules or indexes changed). Agents: add an entry after every change.
 
+## 2026-11-30
+
+- **% correct on the teacher leaderboard**: new column = correct answers ÷ questions answered (practice + assignments)
+  in the board's period. Board entries now also count `correct` and `answered` (`addPoints`, `rebuildLeaderboards`;
+  assignments count once — `assignmentPoints` keeps `correct`/`total` so a redo replaces them). Existing boards show “–”
+  until a teacher clicks **Recount from results** once. Students don't see it. *Run deploy.command, then push; then
+  Recount from results.* Tests: 336.
+
+## 2026-11-29
+
+- **Solution figure** (question data): 2025-26 F5 E3 Q29 — Shi's figure (angles at the side and top faces) added; text follows it (teacher solution). *Re-import `all_ready/bundle.json`.*
+- **bundle-f6e2: 2015-16 F6 E2-1A Q17** — Shi's solution figure (water / glass / air with $\theta$, $\theta_2$, 90°) added to the
+  solution (inlined as a data: image; copy in `question_bank/figures/solutions/2015-16-SYSS-F6-E2-1A-Q17_S1.png`) and the
+  working rewritten to follow it (Snell's law at both faces, equal $\theta_2$ by alternate angles). *Re-import bundle-f6e2.json.*
+
 ## 2026-11-27
 
 - **New paper: 2026-27 F4 E1** (question data): MC Q1–15 added (`SYSS-2026-27-F4-E1-Q1..15`), key and working from the

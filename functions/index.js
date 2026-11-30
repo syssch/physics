@@ -380,7 +380,7 @@ exports.submitAnswers = onCall(async (request) => {
   try {                                           // leaderboard points: practice and assignments
     const pts = setPoints(result.score, result.total);
     if (meta.mode === "practice") {
-      if (await addPoints(user, pts, Date.now(), { sets: 1 })) {
+      if (await addPoints(user, pts, Date.now(), { sets: 1, correct: result.score, answered: result.total })) {
         out.points = pts;
         out.checkinBonus = await recordCheckin(user, Date.now(), "practice");
       }
@@ -389,8 +389,10 @@ exports.submitAnswers = onCall(async (request) => {
       const pref = db.doc(`assignmentPoints/${data.assignmentId}_${user.uid}`);
       const prev = await pref.get();
       const before = prev.exists ? prev.get("pts") || 0 : 0;
-      if (await addPoints(user, pts - before, Date.now(), prev.exists ? {} : { asg: 1 })) {
-        await pref.set({ uid: user.uid, assignmentId: data.assignmentId, pts, at: FieldValue.serverTimestamp() });
+      // % correct counts this assignment once too (older records have no correct/total, so nothing to take off)
+      const dc = result.score - (prev.exists ? prev.get("correct") || 0 : 0), dt = result.total - (prev.exists ? prev.get("total") || 0 : 0);
+      if (await addPoints(user, pts - before, Date.now(), { ...(prev.exists ? {} : { asg: 1 }), correct: dc, answered: dt })) {
+        await pref.set({ uid: user.uid, assignmentId: data.assignmentId, pts, correct: result.score, total: result.total, at: FieldValue.serverTimestamp() });
         out.points = pts;
         out.checkinBonus = await recordCheckin(user, Date.now(), "assignment");
       }
@@ -456,7 +458,7 @@ async function addPoints(user, pts, ms, counts = {}) {
   if (!info) return null;
   const label = await boardLabel(info, user.email, user.name);
   const entry = { pts: FieldValue.increment(pts), label, email: user.email };
-  for (const k of ["sets", "asg", "cards", "bonus"]) if (counts[k]) entry[k] = FieldValue.increment(counts[k]);
+  for (const k of ["sets", "asg", "cards", "bonus", "correct", "answered"]) if (counts[k]) entry[k] = FieldValue.increment(counts[k]);
   for (const [period, key] of Object.entries(periodKeys(ms))) {
     for (const b of boardScopes(info)) {
       await db.doc(`leaderboards/${lbDocId(b.id, period, key)}`).set({
@@ -503,7 +505,7 @@ exports.explainRead = onCall(async (request) => {
   return { points: PTS.explain, checkinBonus };
 });
 function ranked(scores) {
-  const rows = Object.entries(scores || {}).map(([uid, v]) => ({ uid, label: v.label, pts: v.pts || 0, sets: v.sets || 0, asg: v.asg || 0, cards: v.cards || 0, bonus: v.bonus || 0 }))
+  const rows = Object.entries(scores || {}).map(([uid, v]) => ({ uid, label: v.label, pts: v.pts || 0, sets: v.sets || 0, asg: v.asg || 0, cards: v.cards || 0, bonus: v.bonus || 0, correct: v.correct || 0, answered: v.answered || 0 }))
     .filter((r) => r.pts > 0).sort((a, b) => b.pts - a.pts || a.label.localeCompare(b.label));
   let last = null, rank = 0;
   rows.forEach((r, i) => { if (r.pts !== last) { rank = i + 1; last = r.pts; } r.rank = rank; });
@@ -546,7 +548,7 @@ exports.getLeaderboard = onCall(async (request) => {
   const strip = (r) => ({ rank: r.rank, label: r.label, pts: r.pts, me: r.uid === user.uid });
   if (teacher) {
     const sc = snap.exists ? snap.get("scores") : {};
-    return { form, scope, title, classId, period, key: keys[period], rows: all.map((r) => ({ ...strip(r), sets: r.sets, asg: r.asg, cards: r.cards, bonus: r.bonus, email: (sc[r.uid] || {}).email })), me: null, total: all.length };
+    return { form, scope, title, classId, period, key: keys[period], rows: all.map((r) => ({ ...strip(r), sets: r.sets, asg: r.asg, cards: r.cards, bonus: r.bonus, correct: r.correct, answered: r.answered, email: (sc[r.uid] || {}).email })), me: null, total: all.length };
   }
   return { form, scope, title, classId, period, key: keys[period], rows: all.slice(0, 10).map(strip), me: mine ? { rank: mine.rank, pts: mine.pts } : null, total: all.length };
 });
@@ -572,7 +574,7 @@ exports.rebuildLeaderboards = onCall(async (request) => {
         const id = lbDocId(b.id, period, keys[period]);
         if (!docs.has(id)) docs.set(id, { ...b.meta, period, key: keys[period], scores: {} });
         const sc = docs.get(id).scores;
-        sc[uid] = sc[uid] || { pts: 0, sets: 0, asg: 0, cards: 0, bonus: 0, label: f.label, email };
+        sc[uid] = sc[uid] || { pts: 0, sets: 0, asg: 0, cards: 0, bonus: 0, correct: 0, answered: 0, label: f.label, email };
         sc[uid].pts += pts;
         for (const k of Object.keys(counts)) sc[uid][k] += counts[k];
       }
@@ -593,8 +595,8 @@ exports.rebuildLeaderboards = onCall(async (request) => {
     if (!f) continue;
     const ms = a.submittedAt && a.submittedAt.toMillis ? a.submittedAt.toMillis() : Date.now();
     const pts = setPoints(a.score || 0, a.total || 0);
-    credit(f, a.uid, a.email, ms, pts, a.mode === "practice" ? { sets: 1 } : { asg: 1 });
-    if (a.mode === "assignment") asgPts.set(`${a.assignmentId}_${a.uid}`, { uid: a.uid, assignmentId: a.assignmentId, pts });
+    credit(f, a.uid, a.email, ms, pts, { ...(a.mode === "practice" ? { sets: 1 } : { asg: 1 }), correct: a.score || 0, answered: a.total || 0 });
+    if (a.mode === "assignment") asgPts.set(`${a.assignmentId}_${a.uid}`, { uid: a.uid, assignmentId: a.assignmentId, pts, correct: a.score || 0, total: a.total || 0 });
     active(a.uid, a.email, ms);
   }
   for (const d of (await db.collection("activity").get()).docs) {

@@ -460,10 +460,19 @@ console.log("8c. leaderboard");
   await go("#/t/leaderboard");
   await waitFor(() => byText("h1", "Leaderboard") && $("table.board"), "teacher leaderboard");
   ok(byText("table.board", "s001@syss.edu.hk") && byText("table.board", String(fake.store.get("leaderboards/F4_all").scores.s1.pts)), "teacher sees the full list with emails");
+  { const e = fake.store.get("leaderboards/F4_all").scores.s1;
+    ok(e.answered > 0 && e.correct >= 0 && e.correct <= e.answered, "submitting sets also counts correct answers and questions answered for the board"); }
   fake.store.get("leaderboards/F4_all").scores.s1.pts = 1;           // corrupt, then recount from the results
   const rb = await api.rebuildLeaderboards({});
   const allSets = [...fake.store.entries()].filter(([p, d]) => p.startsWith("attempts/") && d.uid === "s1" && (d.mode === "practice" || d.mode === "assignment")).map(([, d]) => d);
   ok(rb.students >= 1 && fake.store.get("leaderboards/F4_all").scores.s1.pts === allSets.reduce((x, a) => x + a.score * 100 + bonus(a), 0), "recount rebuilds totals from saved practice and assignment results");
+  { const e = fake.store.get("leaderboards/F4_all").scores.s1, c = allSets.reduce((x, a) => x + a.score, 0), n = allSets.reduce((x, a) => x + a.total, 0);
+    ok(e.correct === c && e.answered === n && n > 0, "recount also totals correct answers and questions answered");
+    await go("#/t"); await go("#/t/leaderboard");
+    await waitFor(() => $("table.board"), "teacher leaderboard again");
+    const hdr = [...$$("table.board th")].map((h) => h.textContent), col = hdr.indexOf("% correct");
+    const row = [...$$("table.board tr")].find((r) => r.textContent.includes("s001@syss.edu.hk"));
+    ok(col === 3 && row && row.children[col].textContent === `${Math.round(100 * c / n)}%`, "teacher leaderboard shows each student's % correct"); }
   { const sc = fake.store.get("leaderboards/SCHOOL_all").scores, cb = [...fake.store.entries()].find(([k, d]) => /^leaderboards\/C_.+_all$/.test(k) && d.scores.s1);
     ok(sc.s1.pts === fake.store.get("leaderboards/F4_all").scores.s1.pts && cb && cb[1].scores.s1.pts === sc.s1.pts, "recount also rebuilds the class and whole-school boards");
     set($("select[aria-label=Board]"), "school");

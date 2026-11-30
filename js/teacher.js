@@ -1,15 +1,15 @@
-import { db, storage, api } from "./fb.js?v=202611270813";
+import { db, storage, api } from "./fb.js?v=202611301530";
 import { collection, doc, getDoc, getDocs, addDoc, setDoc, deleteDoc, updateDoc, query, where, orderBy,
   documentId, serverTimestamp, Timestamp, writeBatch } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 import { ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-storage.js";
-import { el, mount, loading, toast, errMsg, fmtDate, toDate, pct, chunk, typeset, store, rankCell, boardChoice, boardOptions } from "./ui.js?v=202611270813";
-import { getLikeCounts, likeCountOf, getAllQuestions, getQuestions, getTopics, getBooks, syllabusFilters, skillFilter, readQuestionIndex, chapterShort, booksFromQuestions, renderQuestion, renderPrintQuestion, sourceLabel } from "./questions.js?v=202611270813";
-import { isSchoolEmail } from "./config.js?v=202611270813";
-import { importExplainBundle } from "./explain.js?v=202611270813";
-import { recordHref } from "./studentrecord.js?v=202611270813";
-import { loadFirstAttempts, studentFilter, summarise, statsLine } from "./qstats.js?v=202611270813";
-import { assignmentFeedback, feedbackSummary } from "./feedback.js?v=202611270813";
-import { parseRow, rosterOf, studentLabel, sortByRoster, mergeRoster, attachRosters, attachRoster, saveClass, deleteClass } from "./roster.js?v=202611270813";
+import { el, mount, loading, toast, errMsg, fmtDate, toDate, pct, chunk, typeset, store, rankCell, boardChoice, boardOptions } from "./ui.js?v=202611301530";
+import { getLikeCounts, likeCountOf, getAllQuestions, getQuestions, getTopics, getBooks, syllabusFilters, skillFilter, readQuestionIndex, chapterShort, booksFromQuestions, renderQuestion, renderPrintQuestion, sourceLabel } from "./questions.js?v=202611301530";
+import { isSchoolEmail } from "./config.js?v=202611301530";
+import { importExplainBundle } from "./explain.js?v=202611301530";
+import { recordHref } from "./studentrecord.js?v=202611301530";
+import { loadFirstAttempts, studentFilter, summarise, statsLine } from "./qstats.js?v=202611301530";
+import { assignmentFeedback, feedbackSummary } from "./feedback.js?v=202611301530";
+import { parseRow, rosterOf, studentLabel, sortByRoster, mergeRoster, attachRosters, attachRoster, saveClass, deleteClass } from "./roster.js?v=202611301530";
 
 const emailRe = { test: (e) => /^[^@\s]+@[^@\s]+$/.test(e) && isSchoolEmail(e) };
 
@@ -520,7 +520,7 @@ export function showPaper(cfg, onBack) {
   wordBtn.addEventListener("click", async () => {
     wordBtn.disabled = true; wordBtn.textContent = "Preparing Word file…";
     try {
-      const { buildPaperDocx } = await import("./docx.js?v=202611270813");
+      const { buildPaperDocx } = await import("./docx.js?v=202611301530");
       const names = [...new Set(qs.flatMap((q) => q.figures || []))];
       const figures = new Map();
       for (const part of chunk(names, 25)) {
@@ -588,6 +588,13 @@ export function showPaper(cfg, onBack) {
 
 // ---------------------------------------------------------------- leaderboard
 const LB_PERIODS = [["week", "This week"], ["month", "This month"], ["all", "All time"]];
+/** % correct on the teacher leaderboard: correct ÷ questions answered in practice + assignments (this period). */
+function pctCell(x) {
+  const n = x.answered || 0;
+  return el("td", { class: "pct", title: n ? `${x.correct || 0} of ${n} correct` : "No questions counted yet (older points: use Recount from results)" },
+    n ? `${Math.round(100 * (x.correct || 0) / n)}%` : "–");
+}
+
 export async function leaderboardView(user) {
   mount(loading());
   let classes = [];
@@ -604,8 +611,8 @@ export async function leaderboardView(user) {
     try {
       const r = await api.getLeaderboard({ ...boardChoice(formSel.value), period });
       if (!r.rows.length) { body.replaceChildren(el("p", { class: "muted" }, "No practice points in this period yet.")); return; }
-      const t = el("table", { class: "grid board" }, [el("tr", {}, ["#", "Student", "Points", "Practice sets", "Assignments", "Explain cards", "Check-in bonuses", "Email"].map((h) => el("th", {}, h)))]);
-      r.rows.forEach((x) => t.append(el("tr", { class: x.rank <= 10 ? "top" : "" }, [rankCell(x.rank), el("td", {}, x.label), el("td", {}, String(x.pts)), el("td", {}, String(x.sets || 0)), el("td", {}, String(x.asg || 0)), el("td", {}, String(x.cards || 0)), el("td", {}, String(x.bonus || 0)), el("td", { class: "muted" }, x.email || "")])));
+      const t = el("table", { class: "grid board" }, [el("tr", {}, ["#", "Student", "Points", "% correct", "Practice sets", "Assignments", "Explain cards", "Check-in bonuses", "Email"].map((h) => el("th", {}, h)))]);
+      r.rows.forEach((x) => t.append(el("tr", { class: x.rank <= 10 ? "top" : "" }, [rankCell(x.rank), el("td", {}, x.label), el("td", {}, String(x.pts)), pctCell(x), el("td", {}, String(x.sets || 0)), el("td", {}, String(x.asg || 0)), el("td", {}, String(x.cards || 0)), el("td", {}, String(x.bonus || 0)), el("td", { class: "muted" }, x.email || "")])));
       body.replaceChildren(el("p", { class: "muted" }, `${r.title || r.form} · ${period === "all" ? "all time" : r.key} · ${r.rows.length} student(s) with points. Students see the top 10 and their own rank.`), t);
     } catch (e) { body.replaceChildren(el("p", { class: "error" }, errMsg(e))); }
   }
@@ -619,7 +626,7 @@ export async function leaderboardView(user) {
     rebuild.disabled = false;
   });
   mount(el("section", {}, [el("h1", {}, "Leaderboard"),
-    el("p", { class: "muted" }, "Points: 100 per correct answer in practice (incl. Redo my mistakes) and assignments (each assignment once), +500 for 90%+ or +200 for 75–89% in sets of 5+ questions; 300 for the Explain card of the day (once a day); +500 once a week for activity on 3 different days. A student's class and form come from their class name (e.g. 4A → F4). There are boards for each class, each form and the whole school; students see their own class, their own form and the whole school."),
+    el("p", { class: "muted" }, "Points: 100 per correct answer in practice (incl. Redo my mistakes) and assignments (each assignment once), +500 for 90%+ or +200 for 75–89% in sets of 5+ questions; 300 for the Explain card of the day (once a day); +500 once a week for activity on 3 different days. A student's class and form come from their class name (e.g. 4A → F4). There are boards for each class, each form and the whole school; students see their own class, their own form and the whole school. % correct = correct answers ÷ questions answered in practice and assignments in the period (teachers only; older totals need Recount from results once)."),
     el("div", { class: "row" }, [el("label", {}, ["Board ", formSel]), tabs, rebuild]), body]));
   draw();
 }
