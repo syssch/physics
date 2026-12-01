@@ -3,6 +3,13 @@
 Newest first. Each entry says whether the maintainer only needs to **push** (site files) or also run
 **`deploy.command`** (Cloud Functions, security rules or indexes changed). Agents: add an entry after every change.
 
+## 2026-12-01
+
+- **New paper: 2026-27 F3 E1** (question data): MC Q1–12 added (`SYSS-2026-27-F3-E1-Q1..12`, Ch 17–18). No key in the
+  paper — answers worked out (1B 2A 3D 4D 5B 6C 7A 8A 9D 10C 11B 12C); Shi to check against the school key. 11 figures
+  cropped from the PDF (Q6 = set-up + the four photo options in one image, options "(see fig. A)"…). PDF copied to
+  `Sing Yin Phy Past Papers/F3/E1/`, recorded in `figure_checks.json`. Bundle now 3137. *Re-import `all_ready/bundle.json`.*
+
 ## 2026-11-30
 
 - **% correct on the teacher leaderboard**: new column = correct answers ÷ questions answered (practice + assignments)
