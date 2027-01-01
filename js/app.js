@@ -30,7 +30,7 @@ function signInBanner({ lead, note, message, button }) {
       ]),
       el("div", { class: "header-body" }, [
         el("div", { class: "header-copy" }, [
-          el("p", { class: "hero-eyebrow", text: "Sing Yin Secondary School · 張仕 Mr. Cheung Shi" }),
+          el("p", { class: "hero-eyebrow", text: "Sing Yin Secondary School" }),
           el("h1", { class: "hero-title", text: "SYSS Physics Practice" }),
           el("p", { class: "hero-desc", text: lead }),
           message ? el("p", { class: "error signin-error", text: message }) : null,

@@ -49,7 +49,7 @@ export function homeHero(user) {
   const dueVal = el("strong", {}, "0");
   const setsVal = el("strong", {}, "0");
   const node = heroShell(
-    "Sing Yin Secondary School · 張仕 Mr. Cheung Shi",
+    "Sing Yin Secondary School",
     `Hello, ${user.name.split(" ")[0] || "there"}`,
     "Complete your class assignments, practise HKDSE past-paper multiple-choice questions by topic, and read a daily Explain card to build your points.",
     [
@@ -70,7 +70,7 @@ export function teacherHero() {
   const classVal = el("strong", {}, "0");
   const asgVal = el("strong", {}, "0");
   const node = heroShell(
-    "Sing Yin Secondary School · 張仕 Mr. Cheung Shi",
+    "Sing Yin Secondary School",
     "Teacher dashboard",
     "Set assignments, check class results, manage the question bank and respond to student feedback for SYSS Physics.",
     [

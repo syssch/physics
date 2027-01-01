@@ -188,7 +188,7 @@ updates itself whenever a class is saved or deleted.
 
 **Shared platform bar and footer** (`index.html`, `css/style.css`): the canonical `.syss-bar` (from `TOPBAR.md`, identical
 on all five sites, sticky 52 px, Physics Practice active) links to all five SYSS Physics sites with absolute URLs, and the
-footer repeats "SYSS Physics · Sing Yin Secondary School · 張仕 Mr. Cheung Shi" with links to the other four platforms.
+footer repeats "SYSS Physics · Sing Yin Secondary School" with links to the other four platforms.
 Both are hidden when printing. The `#/` home view opens with a navy hero (eyebrow, display title, lead, live stat pills
 and a primary CTA into Practise / New assignment) for both students and teachers (`homeHero` / `teacherHero` in
 `js/student.js`).
