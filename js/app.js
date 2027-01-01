@@ -19,28 +19,49 @@ export const COPYRIGHT_NOTICE = "By logging in, you acknowledge that the questio
   + "SYSS students and staff. You must not copy, share, sell or upload them to any other website, group, app or AI "
   + "tool without the school's permission.";
 
+function signInBanner({ lead, note, message, button }) {
+  const ornament = el("div", { class: "hero-ornament", "aria-hidden": "true" });
+  return el("section", { class: "signin signin-banner hero-banner" }, [
+    ornament,
+    el("div", { class: "container header-inner" }, [
+      el("div", { class: "hero-top-row" }, [
+        el("span", { class: "hero-brand", html: 'SYSS Physics <small>/physics/</small>' }),
+        el("span", { class: "hero-badge" }, "HKDSE Physics · DSE Practice"),
+      ]),
+      el("div", { class: "header-body" }, [
+        el("div", { class: "header-copy" }, [
+          el("p", { class: "hero-eyebrow", text: "Sing Yin Secondary School · 張仕 Mr. Cheung Shi" }),
+          el("h1", { class: "hero-title", text: "SYSS Physics Practice" }),
+          el("p", { class: "hero-desc", text: lead }),
+          message ? el("p", { class: "error signin-error", text: message }) : null,
+          el("div", { class: "hero-cta-row" }, [button]),
+          note ? el("p", { class: "disclaimer", text: note }) : null,
+        ]),
+      ]),
+    ]),
+  ]);
+}
+
 function signInPage(message) {
   const btn = el("button", { class: "btn primary big", type: "button" }, "Sign in with school Google account");
   btn.addEventListener("click", async () => {
     try { await signIn(); } catch (e) { if (e.code !== "auth/popup-closed-by-user") toast(errMsg(e), "error"); }
   });
-  mount(el("section", { class: "signin" }, [
-    el("h1", {}, "SYSS Physics Practice"),
-    el("p", {}, "Sign in with your school Google account (@syss.edu.hk or @singyin.edu.hk) to do assignments and practise past-paper questions."),
-    message ? el("p", { class: "error" }, message) : null,
-    btn,
-    el("p", { class: "disclaimer" }, COPYRIGHT_NOTICE),
-  ]));
+  mount(signInBanner({
+    lead: "Sign in with your school Google account (@syss.edu.hk or @singyin.edu.hk) to do assignments and practise past-paper questions.",
+    message,
+    button: btn,
+    note: COPYRIGHT_NOTICE,
+  }));
   clearChrome();
 }
 
 function notOnListPage(email) {
-  mount(el("section", { class: "signin" }, [
-    el("h1", {}, "SYSS Physics Practice"),
-    el("p", {}, `You're signed in as ${email}, but this site is only for SYSS Physics students.`),
-    el("p", { class: "muted" }, "If you take Physics, ask your physics teacher to add your school email to your class. Then sign in again."),
-    el("button", { class: "btn", type: "button", onclick: () => signOut(auth) }, "Sign out"),
-  ]));
+  mount(signInBanner({
+    lead: `You're signed in as ${email}, but this site is only for SYSS Physics students.`,
+    message: "If you take Physics, ask your physics teacher to add your school email to your class. Then sign in again.",
+    button: el("button", { class: "btn", type: "button", onclick: () => signOut(auth) }, "Sign out"),
+  }));
   clearChrome();
 }
 
