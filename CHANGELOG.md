@@ -5,6 +5,9 @@ Newest first. Each entry says whether the maintainer only needs to **push** (sit
 
 ## 2027-01-01
 
+- **Canonical top bar mobile fix**: replaced only the `@media (max-width: 640px)` `.syss-bar*` block in `css/style.css`
+  with the updated single-row version from `TOPBAR.md` (`flex-wrap: nowrap`, `min-width: 0` on `.syss-bar-links`,
+  horizontal scroll) so the sticky bar stays 52 px tall at 375 px. **Push only**. Tests: 336.
 - **Canonical top bar**: replaced the site's platform bar with the exact `.syss-bar` markup and CSS from `TOPBAR.md`
   (Physics Practice `is-active` / `aria-current="page"`), removed the old `.platform-*` rules, and applied the physics
   sticky offsets (`.topbar { top: 52px; }`, `.sticky { top: 122px; }`, `.qcard { scroll-margin-top: 122px; }`).

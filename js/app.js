@@ -1,14 +1,14 @@
-import { auth, db, signIn, signOut, onAuthStateChanged } from "./fb.js?v=202701012133";
+import { auth, db, signIn, signOut, onAuthStateChanged } from "./fb.js?v=202701012136";
 import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
-import { el, mount, toast, errMsg } from "./ui.js?v=202701012133";
-import { isSchoolEmail } from "./config.js?v=202701012133";
-import { studentHome, practiceView, doAssignment, reviewView, historyView, practisePage, leaderboardPage, refreshStudentStatus } from "./student.js?v=202701012133";
-import { drawChrome, updateChrome, clearChrome, isTeacherMode } from "./chrome.js?v=202701012133";
-import { explainLibrary, explainCard, explainProgressView } from "./explain.js?v=202701012133";
-import { studentsView, studentRecordView } from "./studentrecord.js?v=202701012133";
-import { usageView } from "./usage.js?v=202701012133";
-import { feedbackView, refreshFeedbackBadge } from "./feedback.js?v=202701012133";
-import { teacherHome, classEditor, assignmentBuilder, resultsView, adminView, bankView, paperBuilder, leaderboardView, questionStatsView } from "./teacher.js?v=202701012133";
+import { el, mount, toast, errMsg } from "./ui.js?v=202701012136";
+import { isSchoolEmail } from "./config.js?v=202701012136";
+import { studentHome, practiceView, doAssignment, reviewView, historyView, practisePage, leaderboardPage, refreshStudentStatus } from "./student.js?v=202701012136";
+import { drawChrome, updateChrome, clearChrome, isTeacherMode } from "./chrome.js?v=202701012136";
+import { explainLibrary, explainCard, explainProgressView } from "./explain.js?v=202701012136";
+import { studentsView, studentRecordView } from "./studentrecord.js?v=202701012136";
+import { usageView } from "./usage.js?v=202701012136";
+import { feedbackView, refreshFeedbackBadge } from "./feedback.js?v=202701012136";
+import { teacherHome, classEditor, assignmentBuilder, resultsView, adminView, bankView, paperBuilder, leaderboardView, questionStatsView } from "./teacher.js?v=202701012136";
 
 let user = null;
 
