@@ -377,3 +377,31 @@ table.board td.rank, td.rank { white-space:nowrap; }
 .topbar { top: 52px; }
 .sticky { top: 122px; }
 .qcard { scroll-margin-top: 122px; }
+
+/* Make the app navigation bar read as part of the same dark header band */
+.topbar {
+  background: #0b1b3a;
+  border-bottom: 1px solid rgba(147, 197, 253, 0.24);
+  color: #f8fafc;
+  padding: .4rem 20px;
+}
+.topbar .brand,
+.topbar .menubtn,
+.topbar #user { color: #e2e8f0; }
+.topbar .brand .ti { color: #fbbf24; }
+.topbar .navlink { color: #cbd5e1; }
+.topbar .navlink:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+.topbar .navlink.on,
+.topbar .dd.on > .navlink {
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  color: #fde68a;
+}
+@media (max-width: 640px) {
+  .topbar { padding: .4rem 12px; }
+  #nav {
+    background: #0b1b3a;
+    border-bottom: 1px solid rgba(147, 197, 253, 0.24);
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.4);
+  }
+}
