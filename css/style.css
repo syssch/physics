@@ -377,3 +377,40 @@ table.board td.rank, td.rank { white-space:nowrap; }
 .topbar { top: 52px; }
 .sticky { top: 122px; }
 .qcard { scroll-margin-top: 122px; }
+
+/* ---------- Canonical typography across SYSS Physics sites ---------- */
+.site-footer { font-size: 13px; }
+.footer-line { font-size: 13px; font-weight: 400; }
+.footer-links a {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+.home-hero .hero-eyebrow {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.home-hero h1.hero-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.home-hero .hero-lead {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+}
+.home-hero .hero-pill {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.home-hero .hero-cta {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+}
