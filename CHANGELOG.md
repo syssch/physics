@@ -3,6 +3,15 @@
 Newest first. Each entry says whether the maintainer only needs to **push** (site files) or also run
 **`deploy.command`** (Cloud Functions, security rules or indexes changed). Agents: add an entry after every change.
 
+## 2027-01-01
+
+- **Unified entry page**: shared five-platform bar (Home / Physics Practice active / PhySim / PhO / IOAA) and shared
+  footer added to `index.html`, plus a navy hero with orbit ornament, eyebrow, display title, lead, live stat pills and
+  primary CTA on the `#/` student and teacher home views (`js/student.js`, `js/teacher.js`, `css/style.css`). Google
+  Fonts (Plus Jakarta Sans / Inter / JetBrains Mono), skip link, print hiding and dark-theme hero variables included;
+  all other routes, auth, MathJax, question bank and mobile tab bar unchanged. `tests/run.mjs`: Chinese-name assertion
+  scoped to `.panel` so the shared footer's 張仕 name is allowed. **Push only** (site files). Tests: 336.
+
 ## 2026-12-01
 
 - **New paper: 2026-27 F3 E1** (question data): MC Q1–12 added (`SYSS-2026-27-F3-E1-Q1..12`, Ch 17–18). No key in the

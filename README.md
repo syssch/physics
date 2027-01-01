@@ -186,6 +186,13 @@ updates itself whenever a class is saved or deleted.
   question and lists them under each question.
 - *Explain reading*: for each class, how many Explain cards each student has marked read (total, last 7 days, last date) and which chapters they chose.
 
+**Shared platform bar and footer** (`index.html`, `css/style.css`): a compact deep-navy bar above the app's own top bar
+links to all five SYSS Physics sites (Home, Physics Practice — active, PhySim, PhO, IOAA) with absolute URLs, and the
+footer repeats "SYSS Physics · Sing Yin Secondary School · 張仕 Mr. Cheung Shi" with links to the other four platforms.
+Both are hidden when printing. The `#/` home view opens with a navy hero (eyebrow, display title, lead, live stat pills
+and a primary CTA into Practise / New assignment) for both students and teachers (`homeHero` / `teacherHero` in
+`js/student.js`).
+
 **Top bar** (`js/chrome.js`): students get Home (with "N due" for assignments not yet submitted), Practise (random
 set + Redo my mistakes), Explain, Leaderboard, My results and **Simulations** (opens https://syssch.github.io/physim/
 in a new tab), plus "4A · 132 pts". Teachers get Classes, Assign, Feedback,

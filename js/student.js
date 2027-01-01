@@ -1,13 +1,13 @@
-import { db, api, auth } from "./fb.js?v=202611301530";
+import { db, api, auth } from "./fb.js?v=202701012110";
 import { collection, getDocs, query, where, orderBy, limit, doc, getDoc, deleteDoc }
   from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
-import { el, mount, loading, toast, errMsg, fmtDate, toDate, rankCell, boardChoice, boardOptions } from "./ui.js?v=202611301530";
-import { getQuestions, getBooks, syllabusFilters, skillFilter } from "./questions.js?v=202611301530";
-import { runQuiz, showReview } from "./quiz.js?v=202611301530";
-import { explainPanel, cardsFor, readStats } from "./explain.js?v=202611301530";
-import { setDue, setChip } from "./chrome.js?v=202611301530";
-import { myReportsPanel } from "./feedback.js?v=202611301530";
-import { chapterLimit, limitBooks, limitText } from "./forms.js?v=202611301530";
+import { el, mount, loading, toast, errMsg, fmtDate, toDate, rankCell, boardChoice, boardOptions } from "./ui.js?v=202701012110";
+import { getQuestions, getBooks, syllabusFilters, skillFilter } from "./questions.js?v=202701012110";
+import { runQuiz, showReview } from "./quiz.js?v=202701012110";
+import { explainPanel, cardsFor, readStats } from "./explain.js?v=202701012110";
+import { setDue, setChip } from "./chrome.js?v=202701012110";
+import { myReportsPanel } from "./feedback.js?v=202701012110";
+import { chapterLimit, limitBooks, limitText } from "./forms.js?v=202701012110";
 
 async function myClasses(user) {
   const snap = await getDocs(query(collection(db, "classes"), where("studentEmails", "array-contains", user.email)));
@@ -19,10 +19,79 @@ async function myAttempts(user, n = 100) {
   return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
 }
 
+/** Shared hero shell: eyebrow, display title, lead, compact stat pills and actions. */
+function heroShell(eyebrow, title, lead, pills, actions) {
+  const ornament = '<svg viewBox="0 0 400 400" fill="none" aria-hidden="true">'
+    + '<circle cx="200" cy="200" r="168" stroke="#93C5FD" stroke-width="1.2"/>'
+    + '<ellipse cx="200" cy="200" rx="168" ry="66" stroke="#93C5FD" stroke-width="1.4" transform="rotate(32 200 200)"/>'
+    + '<ellipse cx="200" cy="200" rx="168" ry="66" stroke="#93C5FD" stroke-width="1.4" transform="rotate(-32 200 200)"/>'
+    + '<circle cx="200" cy="200" r="10" fill="#FBBF24"/>'
+    + '<circle cx="342" cy="112" r="5" fill="#FFFFFF"/>'
+    + '</svg>';
+  return el("section", { class: "home-hero", "aria-labelledby": "home-hero-title" }, [
+    el("div", { class: "hero-ornament", "aria-hidden": "true", html: ornament }),
+    el("div", { class: "hero-content" }, [
+      el("p", { class: "hero-eyebrow" }, eyebrow),
+      el("h1", { class: "hero-title", id: "home-hero-title" }, title),
+      el("p", { class: "hero-lead" }, lead),
+      el("div", { class: "hero-pills" }, pills),
+      el("div", { class: "hero-actions" }, actions),
+    ]),
+  ]);
+}
+
+const heroPill = (icon, value, label) => el("span", { class: "hero-pill" }, [
+  el("i", { class: `ti ti-${icon}`, "aria-hidden": "true" }), value, " ", label,
+]);
+
+/** Student entry hero (live counts are filled in when assignments/attempts load). */
+export function homeHero(user) {
+  const dueVal = el("strong", {}, "0");
+  const setsVal = el("strong", {}, "0");
+  const node = heroShell(
+    "Sing Yin Secondary School · 張仕 Mr. Cheung Shi",
+    `Hello, ${user.name.split(" ")[0] || "there"}`,
+    "Complete your class assignments, practise HKDSE past-paper multiple-choice questions by topic, and read a daily Explain card to build your points.",
+    [
+      heroPill("clipboard-list", dueVal, "assignments due"),
+      heroPill("pencil", setsVal, "sets completed"),
+      heroPill("book", el("strong", {}, "100"), "pts per correct answer"),
+    ],
+    [
+      el("a", { class: "hero-cta", href: "#/practise" }, [el("i", { class: "ti ti-arrow-right", "aria-hidden": "true" }), "Start practising"]),
+      el("a", { class: "hero-secondary", href: "#/explain" }, "Explain card of the day"),
+    ]
+  );
+  return { node, dueVal, setsVal };
+}
+
+/** Teacher entry hero for the same #/ route. */
+export function teacherHero() {
+  const classVal = el("strong", {}, "0");
+  const asgVal = el("strong", {}, "0");
+  const node = heroShell(
+    "Sing Yin Secondary School · 張仕 Mr. Cheung Shi",
+    "Teacher dashboard",
+    "Set assignments, check class results, manage the question bank and respond to student feedback for SYSS Physics.",
+    [
+      heroPill("school", classVal, "classes"),
+      heroPill("clipboard-list", asgVal, "assignments"),
+      heroPill("book", el("strong", {}, "Paper 1B"), "Explain cards"),
+    ],
+    [
+      el("a", { class: "hero-cta", href: "#/t/assign" }, [el("i", { class: "ti ti-arrow-right", "aria-hidden": "true" }), "New assignment"]),
+      el("a", { class: "hero-secondary", href: "#/t/class/new" }, "New class"),
+      el("a", { class: "hero-secondary", href: "#/t/feedback" }, "Student feedback"),
+    ]
+  );
+  return { node, classVal, asgVal };
+}
+
 export async function studentHome(user) {
   mount(loading());
   const page = el("section", {});
-  page.append(el("h1", {}, `Hello, ${user.name.split(" ")[0] || "there"}`));
+  const hero = homeHero(user);
+  page.append(hero.node);
 
   // Assignments
   const asg = el("div", { class: "panel" }, [el("h2", {}, "Assignments")]);
@@ -42,7 +111,10 @@ export async function studentHome(user) {
       const s = await getDocs(query(collection(db, "classes", c.id, "assignments"), orderBy("dueAt", "desc")));
       s.forEach((d) => rows.push({ cls: c, id: d.id, ...d.data() }));
     }
-    setDue(rows.filter((a) => !done.has(a.id)).length);
+    const due = rows.filter((a) => !done.has(a.id)).length;
+    setDue(due);
+    hero.dueVal.textContent = String(due);
+    hero.setsVal.textContent = String(attempts.length);
     if (!rows.length) asg.append(el("p", { class: "muted" }, classes.length ? "No assignments yet." : "You are not in any class yet. Your teacher will add you."));
     else {
       const t = el("table", { class: "grid" }, [el("tr", {}, ["Assignment", "Class", "Due", "Status"].map((h) => el("th", {}, h)))]);

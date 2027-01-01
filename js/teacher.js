@@ -1,15 +1,16 @@
-import { db, storage, api } from "./fb.js?v=202611301530";
+import { db, storage, api } from "./fb.js?v=202701012110";
 import { collection, doc, getDoc, getDocs, addDoc, setDoc, deleteDoc, updateDoc, query, where, orderBy,
   documentId, serverTimestamp, Timestamp, writeBatch } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 import { ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-storage.js";
-import { el, mount, loading, toast, errMsg, fmtDate, toDate, pct, chunk, typeset, store, rankCell, boardChoice, boardOptions } from "./ui.js?v=202611301530";
-import { getLikeCounts, likeCountOf, getAllQuestions, getQuestions, getTopics, getBooks, syllabusFilters, skillFilter, readQuestionIndex, chapterShort, booksFromQuestions, renderQuestion, renderPrintQuestion, sourceLabel } from "./questions.js?v=202611301530";
-import { isSchoolEmail } from "./config.js?v=202611301530";
-import { importExplainBundle } from "./explain.js?v=202611301530";
-import { recordHref } from "./studentrecord.js?v=202611301530";
-import { loadFirstAttempts, studentFilter, summarise, statsLine } from "./qstats.js?v=202611301530";
-import { assignmentFeedback, feedbackSummary } from "./feedback.js?v=202611301530";
-import { parseRow, rosterOf, studentLabel, sortByRoster, mergeRoster, attachRosters, attachRoster, saveClass, deleteClass } from "./roster.js?v=202611301530";
+import { el, mount, loading, toast, errMsg, fmtDate, toDate, pct, chunk, typeset, store, rankCell, boardChoice, boardOptions } from "./ui.js?v=202701012110";
+import { getLikeCounts, likeCountOf, getAllQuestions, getQuestions, getTopics, getBooks, syllabusFilters, skillFilter, readQuestionIndex, chapterShort, booksFromQuestions, renderQuestion, renderPrintQuestion, sourceLabel } from "./questions.js?v=202701012110";
+import { isSchoolEmail } from "./config.js?v=202701012110";
+import { importExplainBundle } from "./explain.js?v=202701012110";
+import { recordHref } from "./studentrecord.js?v=202701012110";
+import { loadFirstAttempts, studentFilter, summarise, statsLine } from "./qstats.js?v=202701012110";
+import { assignmentFeedback, feedbackSummary } from "./feedback.js?v=202701012110";
+import { parseRow, rosterOf, studentLabel, sortByRoster, mergeRoster, attachRosters, attachRoster, saveClass, deleteClass } from "./roster.js?v=202701012110";
+import { teacherHero } from "./student.js?v=202701012110";
 
 const emailRe = { test: (e) => /^[^@\s]+@[^@\s]+$/.test(e) && isSchoolEmail(e) };
 
@@ -28,14 +29,8 @@ async function listAssignments(classId) {
 // so coming back to the dashboard draws at once and then refreshes.
 const homeCache = { classes: null, asg: new Map() };
 export async function teacherHome(user) {
-  const page = el("section", {}, [
-    el("h1", {}, "Teacher dashboard"),
-    el("div", { class: "row" }, [
-      el("a", { class: "btn primary", href: "#/t/assign" }, "New assignment"),
-      el("a", { class: "btn", href: "#/t/class/new" }, "New class"),
-      el("a", { class: "btn", href: "#/t/feedback" }, "Student feedback"),
-    ]),
-  ]);
+  const hero = teacherHero();
+  const page = el("section", {}, [hero.node]);
   const list = el("div", {}, homeCache.classes ? [] : loading());
   page.append(list);
   mount(page);
@@ -71,7 +66,11 @@ export async function teacherHome(user) {
     list.replaceChildren(...kids);
     return boxes;
   };
-  if (homeCache.classes) draw(homeCache.classes);
+  const updateCounts = () => {
+    if (homeCache.classes) hero.classVal.textContent = String(homeCache.classes.length);
+    hero.asgVal.textContent = String([...homeCache.asg.values()].reduce((n, a) => n + a.length, 0));
+  };
+  if (homeCache.classes) { draw(homeCache.classes); updateCounts(); }
   let classes;
   try {
     const snap = await getDocs(collection(db, "classes"));
@@ -79,6 +78,7 @@ export async function teacherHome(user) {
   } catch (e) { list.replaceChildren(el("p", { class: "error" }, errMsg(e))); return; }
   if (!page.isConnected) return;
   homeCache.classes = classes;
+  hero.classVal.textContent = String(classes.length);
   const boxes = draw(classes);
   await Promise.all(classes.map(async (c) => {
     try {
@@ -90,6 +90,7 @@ export async function teacherHome(user) {
       if (page.isConnected) { box.querySelectorAll(".asg-body").forEach((n) => n.remove()); box.append(el("p", { class: "error asg-body" }, errMsg(e))); }
     }
   }));
+  updateCounts();
 }
 
 // ---------------------------------------------------------------- classes
@@ -520,7 +521,7 @@ export function showPaper(cfg, onBack) {
   wordBtn.addEventListener("click", async () => {
     wordBtn.disabled = true; wordBtn.textContent = "Preparing Word file…";
     try {
-      const { buildPaperDocx } = await import("./docx.js?v=202611301530");
+      const { buildPaperDocx } = await import("./docx.js?v=202701012110");
       const names = [...new Set(qs.flatMap((q) => q.figures || []))];
       const figures = new Map();
       for (const part of chunk(names, 25)) {

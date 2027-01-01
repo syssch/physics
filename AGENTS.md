@@ -38,7 +38,7 @@ Read `README.md` for the full feature description.
 | `js/fb.js` | Firebase init + `api.<callable>` wrappers (add every new callable here) |
 | `js/questions.js` | question loading, syllabus/skill filters, `renderQuestion`, `sourceLabel` |
 | `js/quiz.js` | answering (`runQuiz`) and marked review (`showReview`) |
-| `js/student.js` | Home, Practise, Redo my mistakes, Leaderboard, My results + My progress |
+| `js/student.js` | Home (incl. `homeHero` / `teacherHero` entry hero), Practise, Redo my mistakes, Leaderboard, My results + My progress |
 | `js/teacher.js` | dashboard, classes, assignments (edit/delete/reset), Results, question bank, Question stats, printable paper, admin |
 | `js/studentrecord.js` | Students list per class, one student's record |
 | `js/feedback.js` | "Request further explanation" / "Report a problem" (students) and the Feedback page (teachers) |

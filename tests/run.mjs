@@ -1173,7 +1173,7 @@ await go("#/history"); await go("#/");
 await waitFor(() => byText("a.btn", "Read today's card") || byText("a.btn", "Read again"), "home");
 const todayCardDoc = explain.cards.find((c) => c.id === fake.store.get("explainProgress/s1").today.cardId);
 ok(todayCardDoc.book === 2 && todayCardDoc.chapter === "6" && byText(".panel strong", "Ch 6 Fundamentals of Force"), "today's card switches to the first chosen chapter");
-ok(!/\p{Script=Han}/u.test(w.document.body.textContent), "Explain page shows English chapter names only (no Chinese)");
+ok(!/\p{Script=Han}/u.test($$(".panel").map((p) => p.textContent).join(" ")), "Explain page shows English chapter names only (no Chinese)");
 // same card all day
 const todayId = fake.store.get("explainProgress/s1").today.cardId;
 await go("#/history"); await go("#/");

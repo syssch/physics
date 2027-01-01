@@ -8,11 +8,14 @@
   <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png?v=1" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
-  <meta name="theme-color" content="#1f5fbf">
+  <meta name="theme-color" content="#0f2147">
   <script>/* theme before first paint (see js/theme.js) */ try { var t = localStorage.getItem("theme"); if (t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.51.0/dist/tabler-icons.min.css">
-  <link rel="stylesheet" href="css/app.css?v=202611301530">
-  <link rel="stylesheet" href="css/style.css?v=202611301530">
+  <link rel="stylesheet" href="css/app.css?v=202701012110">
+  <link rel="stylesheet" href="css/style.css?v=202701012110">
   <script>
     window.MathJax = {
       tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]] },
@@ -22,9 +25,22 @@
   </script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
   <script defer src="js/vendor/purify.min.js"></script>
-  <script type="module" src="js/app.js?v=202611301530"></script>
+  <script type="module" src="js/app.js?v=202701012110"></script>
 </head>
 <body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <div class="platform-bar">
+    <div class="platform-inner">
+      <a class="platform-brand" href="https://syssch.github.io/" aria-label="SYSS Physics portal">SYSS Physics</a>
+      <nav class="platform-links" aria-label="SYSS Physics platforms">
+        <a href="https://syssch.github.io/">Home</a>
+        <a href="https://syssch.github.io/physics/" class="active" aria-current="page">Physics Practice</a>
+        <a href="https://syssch.github.io/physim/">PhySim</a>
+        <a href="https://syssch.github.io/phyo/">PhO</a>
+        <a href="https://syssch.github.io/ioaa/">IOAA</a>
+      </nav>
+    </div>
+  </div>
   <header class="topbar">
     <button id="menuBtn" class="menubtn" type="button" aria-label="Menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
     <a class="brand" href="#/"><i class="ti ti-atom" aria-hidden="true"></i>SYSS Physics</a>
@@ -33,6 +49,17 @@
   </header>
   <main id="app"><p class="muted">Loading…</p></main>
   <nav id="tabbar" aria-label="Main (phone)"></nav>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-line">SYSS Physics · Sing Yin Secondary School · 張仕 Mr. Cheung Shi</p>
+      <nav class="footer-links" aria-label="Other SYSS Physics platforms">
+        <a href="https://syssch.github.io/">Portal</a>
+        <a href="https://syssch.github.io/physim/">PhySim</a>
+        <a href="https://syssch.github.io/phyo/">PhO</a>
+        <a href="https://syssch.github.io/ioaa/">IOAA</a>
+      </nav>
+    </div>
+  </footer>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
