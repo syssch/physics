@@ -5,6 +5,10 @@ Newest first. Each entry says whether the maintainer only needs to **push** (sit
 
 ## 2027-01-01
 
+- **Canonical top bar**: replaced the site's platform bar with the exact `.syss-bar` markup and CSS from `TOPBAR.md`
+  (Physics Practice `is-active` / `aria-current="page"`), removed the old `.platform-*` rules, and applied the physics
+  sticky offsets (`.topbar { top: 52px; }`, `.sticky { top: 122px; }`, `.qcard { scroll-margin-top: 122px; }`).
+  **Push only**. Tests: 336.
 - **Unified entry page**: shared five-platform bar (Home / Physics Practice active / PhySim / PhO / IOAA) and shared
   footer added to `index.html`, plus a navy hero with orbit ornament, eyebrow, display title, lead, live stat pills and
   primary CTA on the `#/` student and teacher home views (`js/student.js`, `js/teacher.js`, `css/style.css`). Google

@@ -249,19 +249,11 @@ table.board td.rank, td.rank { white-space:nowrap; }
 }
 @media print { .cst { display:none; } }
 
-/* ---------------------------------------------------------------- unified SYSS Physics family: shared platform bar, footer and entry hero */
+/* ---------------------------------------------------------------- unified SYSS Physics family: footer and entry hero */
 :root { --hero-bg:#0f2147; --hero-deep:#0a1936; --hero-blue:#2563eb; --hero-blue-light:#60a5fa; --hero-gold:#fbbf24; }
 .skip-link { position:absolute; left:-9999px; top:0; z-index:100; padding:.5rem .9rem; border-radius:0 0 8px 0; background:var(--hero-blue); color:#fff; text-decoration:none; font-weight:600; }
 .skip-link:focus { left:0; }
-.platform-bar { background:var(--hero-bg); color:#fff; border-bottom:1px solid rgba(255,255,255,.12); font-family:"Inter",system-ui,sans-serif; }
-.platform-inner { max-width:1100px; margin:0 auto; padding:.42rem 1.2rem; display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap; }
-.platform-brand { display:inline-flex; align-items:center; gap:.5rem; font-family:"Plus Jakarta Sans",system-ui,sans-serif; font-weight:800; font-size:.95rem; letter-spacing:-.01em; color:#fff; text-decoration:none; white-space:nowrap; }
-.platform-brand::before { content:""; width:.5rem; height:.5rem; border-radius:50%; background:var(--hero-gold); box-shadow:0 0 0 3px rgba(251,191,36,.22); }
-.platform-links { display:flex; align-items:center; gap:.25rem; flex-wrap:wrap; }
-.platform-links a { color:rgba(255,255,255,.78); text-decoration:none; font-size:.83rem; font-weight:500; padding:.3rem .65rem; border-radius:8px; white-space:nowrap; }
-.platform-links a:hover { background:rgba(255,255,255,.1); color:#fff; }
-.platform-links a.active { color:#fff; background:rgba(96,165,250,.18); box-shadow:inset 0 -2px 0 var(--hero-gold); font-weight:600; }
-.platform-links a:focus-visible, .platform-brand:focus-visible, .footer-links a:focus-visible, .hero-cta:focus-visible, .hero-secondary:focus-visible { outline:2px solid var(--hero-gold); outline-offset:2px; }
+.footer-links a:focus-visible, .hero-cta:focus-visible, .hero-secondary:focus-visible { outline:2px solid var(--hero-gold); outline-offset:2px; }
 
 .home-hero { position:relative; overflow:hidden; background:linear-gradient(135deg, var(--hero-bg) 0%, var(--hero-deep) 100%); color:#fff;
   border-radius:16px; padding:2.2rem 2.4rem; margin:0 0 1.25rem; box-shadow:0 12px 32px rgba(15,33,71,.16); font-family:"Inter",system-ui,sans-serif; }
@@ -291,13 +283,95 @@ table.board td.rank, td.rank { white-space:nowrap; }
 .footer-links a:hover { color:var(--accent); text-decoration:underline; }
 
 @media (max-width: 760px) {
-  .platform-inner { padding:.4rem .7rem; gap:.5rem; }
-  .platform-brand { font-size:.85rem; }
-  .platform-links { width:100%; gap:.1rem; flex-wrap:nowrap; overflow-x:auto; }
-  .platform-links a { font-size:.78rem; padding:.25rem .5rem; }
   .home-hero { padding:1.5rem 1.2rem; border-radius:14px; }
   .home-hero .hero-ornament { right:-110px; top:-60px; width:260px; height:260px; }
   body.signed-in main { padding-bottom:0; }
   body.signed-in .site-footer { padding-bottom:calc(4.6rem + env(safe-area-inset-bottom)); }
 }
-@media print { .platform-bar, .site-footer, .skip-link { display:none !important; } }
+@media print { .site-footer, .skip-link { display:none !important; } }
+
+/* ---------- Canonical SYSS Physics top bar (identical on all five sites) ---------- */
+.syss-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #0b1b3a;
+  border-bottom: 1px solid rgba(147, 197, 253, 0.24);
+  color: #ffffff;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.syss-bar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 52px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+.syss-bar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.syss-bar-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.22);
+  flex-shrink: 0;
+}
+.syss-bar-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.syss-bar-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.syss-bar-link:hover,
+.syss-bar-link:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  outline: none;
+}
+.syss-bar-link.is-active {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(251, 191, 36, 0.5);
+  color: #fde68a;
+}
+@media (max-width: 640px) {
+  .syss-bar-inner { padding: 8px 14px; gap: 6px; }
+  .syss-bar-links { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+  .syss-bar-links::-webkit-scrollbar { display: none; }
+  .syss-bar-link { padding: 5px 10px; font-size: 12.5px; }
+}
+@media print {
+  .syss-bar { display: none; }
+}
+
+/* physics sticky offsets for the canonical 52 px bar */
+.topbar { top: 52px; }
+.sticky { top: 122px; }
+.qcard { scroll-margin-top: 122px; }

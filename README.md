@@ -186,8 +186,8 @@ updates itself whenever a class is saved or deleted.
   question and lists them under each question.
 - *Explain reading*: for each class, how many Explain cards each student has marked read (total, last 7 days, last date) and which chapters they chose.
 
-**Shared platform bar and footer** (`index.html`, `css/style.css`): a compact deep-navy bar above the app's own top bar
-links to all five SYSS Physics sites (Home, Physics Practice — active, PhySim, PhO, IOAA) with absolute URLs, and the
+**Shared platform bar and footer** (`index.html`, `css/style.css`): the canonical `.syss-bar` (from `TOPBAR.md`, identical
+on all five sites, sticky 52 px, Physics Practice active) links to all five SYSS Physics sites with absolute URLs, and the
 footer repeats "SYSS Physics · Sing Yin Secondary School · 張仕 Mr. Cheung Shi" with links to the other four platforms.
 Both are hidden when printing. The `#/` home view opens with a navy hero (eyebrow, display title, lead, live stat pills
 and a primary CTA into Practise / New assignment) for both students and teachers (`homeHero` / `teacherHero` in
