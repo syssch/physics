@@ -25,8 +25,8 @@ function signInBanner({ lead, note, message, button }) {
     ornament,
     el("div", { class: "container header-inner" }, [
       el("div", { class: "hero-top-row" }, [
-        el("span", { class: "hero-brand", html: 'SYSS Physics <small>/physics/</small>' }),
-        el("span", { class: "hero-badge" }, "HKDSE Physics · DSE Practice"),
+        el("span", { class: "hero-brand", html: 'SYSS Physics' }),
+        el("span", { class: "hero-badge" }, "3000+ MCQs · Full Solutions"),
       ]),
       el("div", { class: "header-body" }, [
         el("div", { class: "header-copy" }, [
