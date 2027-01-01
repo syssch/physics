@@ -25,13 +25,13 @@ function signInBanner({ lead, note, message, button }) {
     ornament,
     el("div", { class: "container header-inner" }, [
       el("div", { class: "hero-top-row" }, [
-        el("span", { class: "hero-brand", html: 'SYSS Physics' }),
+        el("span", { class: "hero-brand", html: 'DSE Practice' }),
         el("span", { class: "hero-badge" }, "3000+ MCQs · Full Solutions"),
       ]),
       el("div", { class: "header-body" }, [
         el("div", { class: "header-copy" }, [
           el("p", { class: "hero-eyebrow", text: "Sing Yin Secondary School" }),
-          el("h1", { class: "hero-title", text: "SYSS Physics Practice" }),
+          el("h1", { class: "hero-title", text: "DSE Practice" }),
           el("p", { class: "hero-desc", text: lead }),
           message ? el("p", { class: "error signin-error", text: message }) : null,
           el("div", { class: "hero-cta-row" }, [button]),
